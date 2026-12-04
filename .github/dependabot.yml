@@ -5,8 +5,9 @@ updates:
     schedule:
       interval: monthly
     groups:
-      all:
+      minor-and-patch:
         patterns: ["*"]
+        update-types: ["minor", "patch"]
   - package-ecosystem: github-actions
     directory: "/"
     schedule:
