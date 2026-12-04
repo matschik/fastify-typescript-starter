@@ -1,27 +1,33 @@
 {
   "name": "fastify-typescript-starter",
-  "version": "4.2.0",
+  "version": "5.0.0",
+  "private": true,
   "description": "Fastify TypeScript starter repository",
+  "license": "MIT",
+  "author": "Matschik <mathieu.schimmerling@protonmail.com>",
   "type": "module",
+  "scripts": {
+    "dev": "node --watch --env-file-if-exists=.env src/index.ts",
+    "start": "node --env-file-if-exists=.env src/index.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "lint": "oxlint",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
+    "verify": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test"
+  },
+  "dependencies": {
+    "fastify": "^5.12.8"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "oxfmt": "^0.81.0",
+    "oxlint": "^1.96.0",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  },
   "engines": {
     "node": ">=24.0.0"
   },
-  "scripts": {
-    "dev": "cross-env NODE_ENV=development node --watch src/index.ts",
-    "format": "prettier --write \"src/**/*.ts\"",
-    "start": "node src/index.ts",
-    "typecheck": "tsc --noEmit"
-  },
-  "author": "Matschik <mathieu.schimmerling@protonmail.com>",
-  "license": "MIT",
-  "dependencies": {
-    "fastify": "^5.8.5"
-  },
-  "devDependencies": {
-    "@types/node": "^25.6.0",
-    "cross-env": "^10.1.0",
-    "fastify-tsconfig": "^3.0.0",
-    "prettier": "^3.8.3",
-    "typescript": "^6.0.3"
-  }
+  "packageManager": "pnpm@12.26.0"
 }
