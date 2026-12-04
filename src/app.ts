@@ -1,12 +1,12 @@
 import fastify from "fastify";
 import router from "./router.ts";
 
-const server = fastify({
-  // Logger only for production
-  logger: !!(process.env.NODE_ENV !== "development"),
-});
+export function buildApp() {
+  const app = fastify({
+    logger: process.env.NODE_ENV === "test" ? false : { level: process.env.LOG_LEVEL ?? "info" },
+  });
 
-// Middleware: Router
-server.register(router);
+  app.register(router);
 
-export default server;
+  return app;
+}

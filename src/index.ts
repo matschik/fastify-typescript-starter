@@ -1,11 +1,25 @@
-import app from "./app.ts";
+import { buildApp } from "./app.ts";
 
-const FASTIFY_PORT = Number(process.env.FASTIFY_PORT) || 3006;
+const port = Number(process.env.PORT) || 3006;
+const host = process.env.HOST ?? "0.0.0.0";
 
-app.listen({ port: FASTIFY_PORT });
+const app = buildApp();
 
-console.log(
-  `🚀  Fastify server running on port http://localhost:${FASTIFY_PORT}`,
-);
-console.log(`Route index: /`);
-console.log(`Route user: /api/v1/user`);
+for (const signal of ["SIGINT", "SIGTERM"] as const) {
+  process.once(signal, async () => {
+    try {
+      await app.close();
+      process.exit(0);
+    } catch (error) {
+      app.log.error(error);
+      process.exit(1);
+    }
+  });
+}
+
+try {
+  await app.listen({ port, host });
+} catch (error) {
+  app.log.error(error);
+  process.exit(1);
+}

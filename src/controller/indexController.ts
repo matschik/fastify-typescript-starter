@@ -1,22 +1,13 @@
-import type { FastifyInstance, FastifyRequest, FastifyReply } from "fastify";
-import { promises } from "fs";
-import { resolve, dirname } from "path";
-import { fileURLToPath } from "url";
+import type { FastifyInstance } from "fastify";
+import { readFile } from "node:fs/promises";
+import { resolve } from "node:path";
 
-const { readFile } = promises;
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
+const indexHtmlPath = resolve(import.meta.dirname, "../../static/index.html");
 
-export default async function indexController(fastify: FastifyInstance) {
+export default async function indexController(app: FastifyInstance) {
   // GET /
-  fastify.get(
-    "/",
-    async function (_request: FastifyRequest, reply: FastifyReply) {
-      const indexHtmlPath = resolve(__dirname, "../../static/index.html");
-      const indexHtmlContent = await readFile(indexHtmlPath);
-      reply
-        .header("Content-Type", "text/html; charset=utf-8")
-        .send(indexHtmlContent);
-    },
-  );
+  app.get("/", async (_request, reply) => {
+    const html = await readFile(indexHtmlPath);
+    return reply.type("text/html; charset=utf-8").send(html);
+  });
 }
